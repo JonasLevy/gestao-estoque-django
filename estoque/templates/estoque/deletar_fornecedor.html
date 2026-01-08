@@ -1,0 +1,11 @@
+{% extends 'estoque/base.html' %}
+
+{% block content %}
+    <h2>Deletar Fornecedor</h2>
+    <p>Você tem certeza que deseja deletar o fornecedor <strong>"{{ fornecedor.nome }}"</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sim, deletar</button>
+        <a href="{% url 'listar_fornecedores' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

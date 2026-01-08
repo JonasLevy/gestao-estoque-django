@@ -1,0 +1,30 @@
+{% extends 'estoque/base.html' %}
+
+{% block content %}
+    <h2>Relatório Geral de Movimentações</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Produto</th>
+                <th>Tipo</th>
+                <th>Quantidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for movimentacao in movimentacoes %}
+                <tr>
+                    <td>{{ movimentacao.data|date:"d/m/Y H:i" }}</td>
+                    <td>{{ movimentacao.produto.nome }}</td>
+                    <td>{{ movimentacao.get_tipo_movimentacao_display }}</td>
+                    <td>{{ movimentacao.quantidade }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">Nenhuma movimentação registrada.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'listar_produtos' %}" class="btn btn-primary mt-3">Voltar para a Lista</a>
+{% endblock %}
